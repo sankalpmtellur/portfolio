@@ -8,6 +8,7 @@ import { ThemeToggle } from './ThemeToggle'
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
   const goTo = useSectionNav()
   const { pathname } = useLocation()
 
@@ -17,6 +18,20 @@ export function Header() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.target))
+      .filter((section): section is HTMLElement => section !== null)
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+      if (visible) setActiveSection(visible.target.id)
+    }, { rootMargin: '-20% 0px -60% 0px', threshold: [0, 0.15, 0.35, 0.6] })
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [pathname])
 
   useEffect(() => {
     document.documentElement.classList.toggle('is-locked', menuOpen)
@@ -54,7 +69,7 @@ export function Header() {
 
         <nav className="nav" aria-label="Primary">
           {navItems.map((item, index) => (
-            <button type="button" key={item.target} onClick={() => handleNav(item.target)}>
+            <button type="button" key={item.target} onClick={() => handleNav(item.target)} className={activeSection === item.target ? 'is-active' : ''} aria-current={activeSection === item.target ? 'location' : undefined}>
               <span className="nav-num">0{index + 1}</span>
               {item.label}
             </button>
@@ -85,7 +100,7 @@ export function Header() {
           <ul>
             {navItems.map((item, index) => (
               <li key={item.target} style={{ transitionDelay: menuOpen ? `${80 + index * 40}ms` : '0ms' }}>
-                <button type="button" onClick={() => handleNav(item.target)}>
+                <button type="button" onClick={() => handleNav(item.target)} className={activeSection === item.target ? 'is-active' : ''} aria-current={activeSection === item.target ? 'location' : undefined}>
                   <span className="nav-num">0{index + 1}</span>
                   {item.label}
                 </button>

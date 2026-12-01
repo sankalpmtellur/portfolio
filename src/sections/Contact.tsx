@@ -6,7 +6,7 @@ export function Contact() {
   return (
     <section id="contact" className="section container">
       <div className="contact reveal">
-        <p className="eyebrow"><span>05</span>Contact</p>
+        <p className="eyebrow"><span>06</span>Contact</p>
         <h2 className="contact-title">Let’s build something worth using.</h2>
         <p className="contact-lede">Have a role, a project or an idea worth exploring? I’m always up for a good conversation — the inbox is open.</p>
 

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 import { About } from '../sections/About'
+import { AsciiSection } from '../sections/AsciiSection'
 import { Contact } from '../sections/Contact'
 import { Experience } from '../sections/Experience'
 import { Hero } from '../sections/Hero'
@@ -28,6 +29,7 @@ export function Home() {
       <About />
       <Experience />
       <Toolkit />
+      <AsciiSection />
       <Contact />
     </>
   )

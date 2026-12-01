@@ -30,6 +30,7 @@ export const navItems = [
   { label: 'About', target: 'about' },
   { label: 'Experience', target: 'experience' },
   { label: 'Toolkit', target: 'toolkit' },
+  { label: 'ASCII', target: 'ascii' },
   { label: 'Contact', target: 'contact' },
 ]
 
