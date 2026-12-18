@@ -9,7 +9,7 @@ export const profile = {
   university: 'Rishihood University',
   degree: 'B.Tech, Computer Science & AI',
   year: '3rd year',
-  resume: '/resume.pdf',
+  resume: 'https://drive.google.com/file/d/14hydRw5_iz3L302jkQ4oOpVrVd7dfaM4/view?usp=sharing',
 }
 
 export const links = {
